@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
+import { GalleryComponent } from './components/gallery/gallery.component';
 
 @Component({
   selector: 'app-root',
@@ -6,11 +7,18 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
+  appTitle = "Components Communication using ViewChild()"
+
+  gallery = viewChild(GalleryComponent);
+
   addNewPicture() {
-    console.log('added new picture');
+    const newImage = this.gallery()?.generateImage();
+    if (newImage) {
+      this.gallery()?.pictures.unshift(newImage);
+    }
   }
 
   removeFirstPicture() {
-    console.log('removed first picture');
+    this.gallery()?.pictures.shift();
   }
 }
