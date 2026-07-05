@@ -1,18 +1,75 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, computed, effect, signal, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { HeaderComponent } from '@codewithahsan/ng-cb-ui';
+import { Task, TasksFilter } from './task.model';
+import { SnackbarComponent } from "./components/snackbar/snackbar.component";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
-  imports: [HeaderComponent, CommonModule, RouterModule, HeaderComponent],
+  imports: [CommonModule, RouterModule, SnackbarComponent],
 })
 export class AppComponent {
-  tasks = [
+  @ViewChild(SnackbarComponent) snackbar!: SnackbarComponent;
+  appTitle = "Component communication using Signals"
+  tasks = signal<Task[]>([
     { title: 'Buy milk', completed: false },
     { title: 'Read a book', completed: true },
-  ];
+  ]);
+
+  filter = signal(TasksFilter.All);
+  filters = TasksFilter;
+
+  finishedTaskCount = computed(() => {
+    return this.tasks().filter(task => task.completed).length;
+  })
+
+  filteredTasks = computed(() => {
+    switch (this.filter()) {
+      case TasksFilter.All:
+        return this.tasks();
+      case TasksFilter.Active:
+        return this.tasks().filter(taskItem => {
+          return !taskItem.completed
+        });
+      case TasksFilter.Completed:
+        return this.tasks().filter(taskItem => {
+          return taskItem.completed
+        });
+    }
+  })
+
+  completedEffectRef = effect(() => {
+    const tasks = this.tasks();
+    if (this.finishedTaskCount() === tasks.length && tasks.length > 0) {
+      this.snackbar.show();
+    }
+  })
+
+  changeFilter(filter: TasksFilter) {
+    this.filter.set(filter);
+  }
+
+  addTasks(titleInput: HTMLInputElement) {
+    if (titleInput.value) {
+      const newTask = {
+        title: titleInput.value,
+        completed: false
+      }
+      this.tasks.set([...this.tasks(), newTask])
+    }
+    titleInput.value = '';
+  }
+
+  toggleTask(task: Task) {
+    const updatedTasks = this.tasks().map(taskItem =>
+      taskItem.title === task.title ? {
+        ...taskItem,
+        completed: !taskItem.completed
+      } : taskItem
+    )
+    this.tasks.set(updatedTasks);
+  }
 }
