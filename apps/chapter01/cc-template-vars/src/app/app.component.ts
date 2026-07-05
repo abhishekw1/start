@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { GalleryComponent } from './components/gallery/gallery.component';
 
 @Component({
@@ -9,13 +9,16 @@ import { GalleryComponent } from './components/gallery/gallery.component';
 export class AppComponent {
   appTitle = "Component Communication using Template Variables"
 
+  gallerComponent = viewChild(GalleryComponent);
 
-  addNewPicture(gallery: GalleryComponent) {
-    const newImage = gallery.generateImage();
-    gallery.pictures.push(newImage);
+  addNewPicture() {
+    const newImage = this.gallerComponent()?.generateImage();
+    if (newImage) {
+      this.gallerComponent()?.pictures.push(newImage);
+    }
   }
 
-  removeFirstPicture(gallery: GalleryComponent) {
-    gallery.pictures.shift();
+  removeFirstPicture() {
+    this.gallerComponent()?.pictures.shift();
   }
 }
