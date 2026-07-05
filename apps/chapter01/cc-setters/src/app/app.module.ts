@@ -1,4 +1,3 @@
-import { HeaderComponent } from '@codewithahsan/ng-cb-ui';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -12,7 +11,6 @@ import { appRoutes } from './app.routes';
 @NgModule({
   declarations: [AppComponent, VersionControlComponent, VcLogsComponent],
   imports: [
-    HeaderComponent,
     BrowserModule,
     RouterModule.forRoot(appRoutes, { initialNavigation: 'enabledBlocking' }),
     ReactiveFormsModule,

@@ -6,5 +6,19 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./vc-logs.component.scss'],
 })
 export class VcLogsComponent {
-  @Input() vName = '';
+  @Input() set vName(name: string) {
+    if (!this._vName) {
+      this.logs.push(`initial version is ${name.trim()}`);
+    } else {
+      this.logs.push(`version changed to ${name.trim()}`);
+    }
+    this._vName = name;
+  }
+
+  get vName() {
+    return this._vName;
+  }
+  logs: string[] = [];
+  _vName!: string;
+
 }
