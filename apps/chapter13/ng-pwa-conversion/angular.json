@@ -44,7 +44,7 @@
             ],
             "styles": [
               "src/styles.scss",
-              "node_modules/@codewithahsan/ng-cb-ui/styles/globals.scss"
+              "libs/globals.scss"
             ],
             "scripts": [],
             "browser": "src/main.ts"
