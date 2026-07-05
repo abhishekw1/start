@@ -1,4 +1,3 @@
-import { HeaderComponent } from '@codewithahsan/ng-cb-ui';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -15,7 +14,6 @@ import { NotificationsButtonComponent } from './notifications-button/notificatio
     NotificationsButtonComponent,
   ],
   imports: [
-    HeaderComponent,
     BrowserModule,
     RouterModule.forRoot(appRoutes, { initialNavigation: 'enabledBlocking' }),
   ],
