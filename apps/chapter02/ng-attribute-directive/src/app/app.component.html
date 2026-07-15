@@ -1,29 +1,20 @@
 <!-- Toolbar -->
-<ng-cb-ui-header
-  appTitle="Attribute Directive in Angular"
-  appName="ng-attribute-directive"
-  ><div class="spacer"></div
-></ng-cb-ui-header>
+<header class="toolbar" appName="ng-attribute-directive">
+  <h1>{{appTitle}}</h1>
+  <div class="spacer"></div>
+</header>
 
 <div class="content p-4" role="main">
   <div class="relative mb-4">
-    <input type="text" placeholder="Quick Search..." class="pr-4 !pl-10 py-2" />
-    <svg
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="flex-none text-slate-300 dark:text-slate-400 absolute top-0 left-2 bottom-0 m-auto"
-      aria-hidden="true"
-    >
+    <input type="text" placeholder="Quick Search..." class="pr-4 !pl-10 py-2" [(ngModel)]="searchText" />
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" class="flex-none text-slate-300 dark:text-slate-400 absolute top-0 left-2 bottom-0 m-auto"
+      aria-hidden="true">
       <path d="m19 19-3.5-3.5" />
       <circle cx="11" cy="11" r="6" />
     </svg>
   </div>
-  <p class="text-content max-w-2xl m-auto">
+  <p class="text-content max-w-2xl m-auto" appHighlight [highlightText]="searchText" [highlightColour]="color">
     Silent sir say desire fat him letter. Whatever settling goodness too and
     honoured she building answered her. Strongly thoughts remember mr to do
     consider debating. Spirits musical behaved on we he farther letters.
